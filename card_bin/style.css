@@ -344,23 +344,9 @@ h1 {
 footer {
     margin-top: auto;
     padding-top: 60px;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
     font-size: .78rem;
     color: var(--muted);
 }
-
-footer a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 2px;
-    transition: color .2s ease, border-color .2s ease;
-}
-
-footer a:hover { color: var(--ink); border-color: var(--line-strong); }
 
 @media (max-width: 640px) {
     .page { padding: 36px 20px 28px; }
@@ -389,8 +375,6 @@ footer a:hover { color: var(--ink); border-color: var(--line-strong); }
     }
 
     footer {
-        flex-direction: column;
-        gap: 8px;
         padding-top: 44px;
     }
 }
