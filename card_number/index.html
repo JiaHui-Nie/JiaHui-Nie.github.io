@@ -8,6 +8,14 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="精准计算银行卡号靓号号段，一键生成组合，支持多维过滤与卡号导出。">
     <title>银行卡号规则计算器（新版）</title>
+    <meta name="theme-color" id="theme-color-meta" content="#faf9f6">
+    <script>
+        /* 先定明暗，再加载样式 */
+        (function () {
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        })();
+    </script>
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" href="/favicon.ico">
     <script data-cfasync="false" src="./core.js" defer></script>
@@ -19,18 +27,10 @@
 
     <header class="app-header">
         <div class="app-header-inner">
-            <a class="app-brand" href="./" aria-label="银行卡号规则计算器首页">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                        <path d="M3 9h18M7 15h4"></path>
-                    </svg>
-                </span>
-                <span class="brand-copy">
-                    <strong>银行卡号规则计算器 <span class="version-label">新版</span></strong>
-                    <p>按规则生成通过 Luhn 校验的号码组合</p>
-                </span>
-            </a>
+            <a class="back" href="/#bank"><span aria-hidden="true">←</span> 银行卡</a>
+            <p class="eyebrow">Card Number / 卡号规则</p>
+            <h1 class="page-title">银行卡号规则计算器 <span class="version-label">新版</span></h1>
+            <p class="page-lede">按规则生成通过 Luhn 校验的号码组合。</p>
         </div>
     </header>
 
@@ -38,7 +38,7 @@
         <section class="tool-card control-card" aria-labelledby="rule-title">
             <div class="section-heading">
                 <div>
-                    <h1 id="rule-title">卡号规则</h1>
+                    <h2 id="rule-title">卡号规则</h2>
                     <p>支持数字、英文字母和 *。同一字母代表同一数字，每个 * 独立取值，空格不计入位数。输入保留原样，计算时转换全角字符并忽略其他不支持字符；最多使用前 100 个有效位计算，超出内容保留。</p>
                 </div>
             </div>
@@ -57,7 +57,7 @@
             </div>
 
             <button type="button" id="toggleAdvBtn" class="text-button" aria-expanded="false" aria-controls="advPanel">
-                <span aria-hidden="true">⚙</span> <span id="toggleAdvLabel">展开高级筛选</span>
+                <span id="toggleAdvLabel">展开高级筛选</span>
             </button>
 
             <div class="advanced-panel" id="advPanel">
@@ -130,8 +130,25 @@
         <p>&copy; <span id="current-year"></span> <a href="https://alex25780.shop" target="_blank" rel="noopener noreferrer">alex25780.shop</a></p>
     </footer>
 <script>
-// 获取当前年份并插入到ID为current-year的元素中
-document.getElementById("current-year").textContent = new Date().getFullYear();
+(function () {
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    /* 跟随系统明暗，同步浏览器主题色 */
+    var meta = document.getElementById('theme-color-meta');
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function syncTheme() {
+        var dark = media && media.matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (meta) meta.setAttribute('content', dark ? '#101010' : '#faf9f6');
+    }
+
+    syncTheme();
+    if (media) {
+        if (media.addEventListener) media.addEventListener('change', syncTheme);
+        else if (media.addListener) media.addListener(syncTheme);
+    }
+})();
 </script>
 </body>
 </html>

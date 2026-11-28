@@ -1,0 +1,41 @@
+{
+  "title": "杂七杂八的小玩意",
+  "folders": [
+    {
+      "id": "bank",
+      "title": "银行卡",
+      "description": "卡号与 BIN 查询",
+      "items": [
+        {
+          "title": "Card Number",
+          "description": "银行卡号规则计算器",
+          "href": "/card_number/"
+        },
+        {
+          "title": "Card Bin Query",
+          "description": "银行卡卡bin查询器",
+          "href": "/card_bin/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "title": "NodeWarden",
+      "description": "密码管理器",
+      "href": "https://nodewarden.alex25780.shop",
+      "external": true
+    },
+    {
+      "title": "DDNS-GO",
+      "description": "动态域名服务",
+      "href": "http://ddns.alex25780.shop:8080",
+      "external": true
+    },
+    {
+      "title": "DS 峰谷钟",
+      "description": "DeepSeek 峰谷状态与倒计时",
+      "href": "/dspv/"
+    }
+  ]
+}

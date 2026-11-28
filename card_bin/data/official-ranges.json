@@ -1,0 +1,132 @@
+{
+  "updated": "2026-11-28",
+  "precision": "6-digit-prefix",
+  "note": "仅用于校验卡组织主号段。命中/未命中都不改动发卡行、发卡地区、卡片类型等数据字段。",
+  "blockLabels": {
+    "400000-499999": "4",
+    "510000-559999": "51–55",
+    "222100-272099": "2221–2720",
+    "340000-349999": "34",
+    "370000-379999": "37",
+    "309600-310299": "3096–3102",
+    "311200-312099": "3112–3120",
+    "315800-315999": "3158–3159",
+    "333700-334999": "3337–3349",
+    "352800-358999": "3528–3589",
+    "300000-305999": "3000–3059",
+    "309500-309599": "3095",
+    "360000-369999": "3600–3699",
+    "380000-399999": "3800–3999",
+    "601100-601199": "6011",
+    "622126-623796": "622126–623796",
+    "624000-626999": "624000–626999",
+    "628200-628899": "628200–628899",
+    "644000-658999": "644000–658999",
+    "620000-629999": "62",
+    "810000-817199": "81"
+  },
+  "networks": {
+    "visa": {
+      "label": "Visa",
+      "display": "4",
+      "blocks": [["400000", "499999"]],
+      "sources": [
+        {
+          "label": "Visa 8-Digit BIN Expansion FAQ（Visa 仅使用 4 开头）",
+          "url": "https://usa.visa.com/content/dam/VCOM/global/partner-with-us/documents/na-enca-visa-numerics-faq-merchants.pdf"
+        }
+      ]
+    },
+    "mastercard": {
+      "label": "Mastercard",
+      "display": "51–55 / 2221–2720",
+      "blocks": [["510000", "559999"], ["222100", "272099"]],
+      "sources": [
+        {
+          "label": "Mastercard 2-Series BIN Implementation（222100–272099）",
+          "url": "https://www.mastercard.us/content/dam/mccom/en-us/documents/merchant-2-series-BIN-impact-checklist-aug-2016.pdf"
+        },
+        {
+          "label": "Mastercard BIN 常见问题（51–55）",
+          "url": "https://www.mastercard.hu/zh-cn/frequently-asked-questions.html"
+        }
+      ]
+    },
+    "amex": {
+      "label": "American Express",
+      "display": "34 / 37",
+      "blocks": [["340000", "349999"], ["370000", "379999"]],
+      "sources": [
+        {
+          "label": "American Express 商户指南（卡号以 37 或 34 开头）",
+          "url": "https://www.americanexpress.com/content/dam/amex/hk/ch/merchant/pdfs/HK_Merchant_Welcome_Pack_CN_0818.pdf"
+        }
+      ]
+    },
+    "jcb": {
+      "label": "JCB",
+      "display": "3096–3102 / 3112–3120 / 3158–3159 / 3337–3349 / 3528–3589",
+      "blocks": [
+        ["309600", "310299"],
+        ["311200", "312099"],
+        ["315800", "315999"],
+        ["333700", "334999"],
+        ["352800", "358999"]
+      ],
+      "sources": [
+        {
+          "label": "Discover Global Network IIN Range Summary（JCB 号段，脚注 a）",
+          "url": "https://www.discoverglobalnetwork.com/content/dam/discover/en_us/dgn/docs/IPP-VAR-Enabler-Compliance.pdf"
+        }
+      ]
+    },
+    "diners": {
+      "label": "Diners Club",
+      "display": "3000–3059 / 3095 / 3600–3699 / 3800–3999",
+      "blocks": [
+        ["300000", "305999"],
+        ["309500", "309599"],
+        ["360000", "369999"],
+        ["380000", "399999"]
+      ],
+      "sources": [
+        {
+          "label": "Discover Global Network IIN Range Summary（Diners Club 号段）",
+          "url": "https://www.discoverglobalnetwork.com/content/dam/discover/en_us/dgn/docs/IPP-VAR-Enabler-Compliance.pdf"
+        }
+      ]
+    },
+    "discover": {
+      "label": "Discover",
+      "display": "6011 / 622126–623796 / 624000–626999 / 628200–628899 / 644000–658999",
+      "blocks": [
+        ["601100", "601199"],
+        ["622126", "623796"],
+        ["624000", "626999"],
+        ["628200", "628899"],
+        ["644000", "658999"]
+      ],
+      "sources": [
+        {
+          "label": "Discover Global Network IIN Range Summary",
+          "url": "https://www.discoverglobalnetwork.com/content/dam/discover/en_us/dgn/docs/IPP-VAR-Enabler-Compliance.pdf"
+        }
+      ]
+    },
+    "unionpay": {
+      "label": "UnionPay",
+      "display": "62 / 81",
+      "blocks": [["620000", "629999"], ["810000", "817199"]],
+      "sources": [
+        {
+          "label": "银联国际：银联卡卡号以 62 开头",
+          "url": "https://www.unionpayintl.com/cardholderServ/globalCard/kr/global_3/10050502?type=1"
+        },
+        {
+          "label": "Discover Global Network IIN Range Summary（UnionPay 号段，脚注 b）",
+          "url": "https://www.discoverglobalnetwork.com/content/dam/discover/en_us/dgn/docs/IPP-VAR-Enabler-Compliance.pdf"
+        }
+      ]
+    }
+  }
+}

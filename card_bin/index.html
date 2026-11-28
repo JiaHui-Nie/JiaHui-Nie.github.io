@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>银行卡卡bin查询器 · Javier的储物间</title>
+    <meta name="description" content="输入银行卡 BIN 码，查询卡组织、发卡银行、发卡地区、卡片类型、卡片种类与卡片等级。">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <meta name="theme-color" id="theme-color-meta" content="#faf9f6">
+    <script>
+        /* 先定明暗，再加载样式 */
+        (function () {
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        })();
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="page">
+        <header class="masthead">
+            <a class="back" href="/#bank"><span aria-hidden="true">←</span> 银行卡</a>
+            <p class="eyebrow">Card BIN Query / 卡bin查询</p>
+            <h1>银行卡卡bin查询器</h1>
+            <p class="lede">输入 BIN 码，查询卡组织、发卡银行、发卡地区与卡片等级。</p>
+        </header>
+
+        <main>
+            <form class="bin-form" id="bin-form" novalidate>
+                <label class="sr-only" for="bin-input">BIN 码 / BIN code</label>
+                <div class="search-line">
+                    <input
+                        id="bin-input"
+                        name="bin"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        maxlength="23"
+                        placeholder="输入 BIN 码，例如 622202"
+                        aria-describedby="bin-hint"
+                    >
+                    <button type="submit" id="search-button">查询</button>
+                </div>
+                <p class="hint" id="bin-hint">至少 6 位数字；可粘贴完整卡号，仅读取前 8 位，且不会上传。</p>
+            </form>
+
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+
+            <section class="result" id="result" hidden aria-labelledby="result-title">
+                <div class="result-head">
+                    <div>
+                        <p class="result-kicker" id="matched-bin"></p>
+                        <h2 id="result-title"></h2>
+                        <p class="org-en" id="org-en"></p>
+                    </div>
+                    <span class="scheme-tag" id="scheme-tag"></span>
+                </div>
+
+                <p class="range-check" id="range-check" hidden></p>
+
+                <dl class="facts">
+                    <div class="fact">
+                        <dt>卡组织<small>Card Organization</small></dt>
+                        <dd id="fact-org"></dd>
+                    </div>
+                    <div class="fact">
+                        <dt>发卡银行<small>Issuing Bank</small></dt>
+                        <dd id="fact-bank"></dd>
+                    </div>
+                    <div class="fact">
+                        <dt>发卡地区<small>Card Issuing Area</small></dt>
+                        <dd id="fact-area"></dd>
+                    </div>
+                    <div class="fact">
+                        <dt>卡片类型<small>Card Type</small></dt>
+                        <dd id="fact-type"></dd>
+                    </div>
+                    <div class="fact">
+                        <dt>卡片种类<small>Card Category</small></dt>
+                        <dd id="fact-category"></dd>
+                    </div>
+                    <div class="fact">
+                        <dt>卡片等级<small>Card Level</small></dt>
+                        <dd id="fact-level"></dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="empty" id="empty" hidden aria-labelledby="empty-title">
+                <p class="empty-kicker">No match</p>
+                <h2 id="empty-title">没有找到这个 BIN</h2>
+                <p id="empty-text"></p>
+            </section>
+
+            <section class="data-note" aria-label="数据来源">
+                <p>
+                    数据来自公开数据集
+                    <a href="https://github.com/Techbuddie-Solutions/binlist-data" target="_blank" rel="noopener noreferrer">binlist-data</a>
+                    （CC BY 4.0），共 <span id="data-count">—</span> 条 BIN 记录，覆盖 <span id="scheme-count">—</span> 个卡组织。
+                    「卡片种类 / 卡片等级」由数据源的分类字段推断，未标注时会显示「未收录」或原始分类。
+                    卡组织主号段按各卡组织公开资料校验，仅提示号段一致性，不改写发卡行、地区等字段。
+                    公开 BIN 库并非官方注册表，结果仅供查询参考，不构成支付、风控或合规依据。
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <a href="/#bank">← 返回银行卡</a>
+            <span>© 2026 Javier</span>
+        </footer>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
